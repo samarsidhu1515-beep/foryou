@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF7F5">
+  <title>Made With Love — For You</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+  <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+  <link href="[https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap](https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap)" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Desktop Custom Cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Audio Control -->
+  <button class="audio-toggle" id="audioToggle" aria-label="Toggle ambient music" style="display: none;">
+    <span class="audio-icon" id="audioIcon">♪</span>
+    <span class="audio-label" id="audioLabel">Sound On</span>
+  </button>
+
+  <!-- Background Canvas for Ambient Effects -->
+  <canvas id="bgCanvas"></canvas>
+
+  <!-- Main Scene Container -->
+  <main id="app">
+
+    <!-- SCENE 00: ENTRY -->
+    <section class="scene active" id="scene-00" data-scene="0">
+      <div class="scene-content center-content">
+        <p class="subtitle fade-in">Made with love.</p>
+        <h1 class="title-serif fade-in delay-1">For you.</h1>
+        <button class="btn-primary fade-in delay-2" id="startBtn" aria-label="Begin experience">
+          <span>Tap to begin</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 01: THE BEGINNING -->
+    <section class="scene" id="scene-01" data-scene="1">
+      <div class="scene-content max-w-md">
+        <h2 class="title-serif" id="s1-title"></h2>
+        <div class="media-container blur-reveal" id="s1-media-wrap">
+          <img id="s1-image" src="" alt="Beginning memory photo" class="scene-img">
+        </div>
+        <p class="body-text" id="s1-message"></p>
+        <button class="btn-next" data-next="2">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 02: MORE THAN A YEAR -->
+    <section class="scene" id="scene-02" data-scene="2">
+      <div class="scene-content max-w-lg">
+        <h2 class="title-serif center-text">Our Timeline</h2>
+        <div class="timeline" id="timeline-container">
+          <!-- Populated dynamically from script.js -->
+        </div>
+        <button class="btn-next" data-next="3">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 03: THINGS I NEVER SAY ENOUGH -->
+    <section class="scene" id="scene-03" data-scene="3">
+      <div class="scene-content max-w-lg">
+        <h2 class="title-serif center-text">Things I Never Say Enough</h2>
+        <p class="subtitle center-text">Tap a card to reveal</p>
+        
+        <div class="cards-grid" id="cards-container">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Expanded Modal Display -->
+        <div class="card-modal-overlay" id="cardModal">
+          <div class="card-modal-content">
+            <button class="modal-close" id="modalClose" aria-label="Close message">&times;</button>
+            <h3 class="title-serif" id="modalTitle"></h3>
+            <p class="body-text" id="modalMessage"></p>
+            <div id="modalMedia" class="modal-media-wrap"></div>
+          </div>
+        </div>
+
+        <button class="btn-next" data-next="4">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 04: MEMORIES -->
+    <section class="scene" id="scene-04" data-scene="4">
+      <div class="scene-content max-w-lg">
+        <h2 class="title-serif center-text">A Collection of Moments</h2>
+        <div class="memories-list" id="memories-container">
+          <!-- Populated dynamically -->
+        </div>
+        <button class="btn-next" data-next="5">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 05: EMOTIONAL PAUSE -->
+    <section class="scene" id="scene-05" data-scene="5">
+      <div class="scene-content center-content max-w-md">
+        <div class="pause-media-wrap" id="s5-media-wrap">
+          <img id="s5-image" src="" alt="Quiet moment" class="scene-img soft-shadow">
+        </div>
+        <h2 class="title-serif" id="s5-title"></h2>
+        <p class="body-text soft-text" id="s5-message"></p>
+        <button class="btn-next" data-next="6">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 06: BIRTHDAY COUNTDOWN -->
+    <section class="scene" id="scene-06" data-scene="6">
+      <div class="scene-content center-content max-w-md">
+        <p class="subtitle" id="countdown-sub">Counting down to your day...</p>
+        <div class="countdown-display" id="countdownDisplay">
+          <div class="cd-unit"><span id="cd-days">00</span><label>Days</label></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cd-hours">00</span><label>Hours</label></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cd-mins">00</span><label>Mins</label></div>
+          <span class="cd-sep">:</span>
+          <div class="cd-unit"><span id="cd-secs">00</span><label>Secs</label></div>
+        </div>
+        <button class="btn-primary" id="countdownRevealBtn" style="display: none;" data-next="7">
+          It's Time ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 07: BIRTHDAY REVEAL -->
+    <section class="scene" id="scene-07" data-scene="7">
+      <div class="scene-content center-content max-w-md">
+        <h1 class="title-serif reveal-headline" id="s7-title">HAPPY BIRTHDAY, BHONDUU</h1>
+        <p class="body-text" id="s7-message"></p>
+        <button class="btn-next" data-next="8">Continue ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 08: ONE LAST THING -->
+    <section class="scene" id="scene-08" data-scene="8">
+      <div class="scene-content center-content max-w-md">
+        <p class="subtitle">But... I'm not done yet.</p>
+        <button class="btn-primary gold-glow" id="oneLastThingBtn">
+          ONE LAST THING
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 09: THE LETTER -->
+    <section class="scene" id="scene-09" data-scene="9">
+      <div class="scene-content max-w-md letter-container">
+        <h2 class="title-serif" id="s9-title">For You, Bhonduu</h2>
+        <div class="letter-body" id="letterBody">
+          <!-- Paragraphs populated dynamically -->
+        </div>
+        <p class="letter-signature" id="s9-signature"></p>
+        <button class="btn-next" data-next="10">Close Letter ↓</button>
+      </div>
+    </section>
+
+    <!-- SCENE 10: QUIET ENDING -->
+    <section class="scene" id="scene-10" data-scene="10">
+      <div class="scene-content center-content">
+        <p class="subtitle fade-in">Made with love.</p>
+        <h2 class="title-serif fade-in delay-1">For you.</h2>
+        <h3 class="title-serif fade-in delay-2">Always.</h3>
+        <p class="final-sig fade-in delay-3" id="s10-signature"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Audio Element -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="assets/audio/ambient.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
